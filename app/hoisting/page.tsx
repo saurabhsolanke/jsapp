@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Hoisting() {
   return (
     <div>
@@ -9,6 +11,27 @@ export default function Hoisting() {
           Hoisting is JavaScript's default behavior of moving declarations to the top of the current 
           scope (script or function) before code execution.
         </p>
+
+        <CodePlayground 
+          title="Try Hoisting"
+          initialCode={`// Variable hoisting with var
+console.log(x); // undefined (not error!)
+var x = 5;
+console.log(x); // 5
+
+// Function hoisting
+sayHello(); // Works! 
+
+function sayHello() {
+  console.log('Hello from hoisted function');
+}
+
+// let and const - Temporal Dead Zone
+// Uncomment to see error:
+// console.log(y); // ReferenceError
+let y = 10;
+console.log(y); // 10`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

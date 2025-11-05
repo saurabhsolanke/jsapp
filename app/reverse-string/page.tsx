@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function ReverseString() {
   return (
     <div>
@@ -9,6 +11,40 @@ export default function ReverseString() {
           Reversing a string is a common interview question and programming exercise. 
           JavaScript provides multiple approaches to solve this problem.
         </p>
+
+        <CodePlayground 
+          title="Try Reversing Strings"
+          initialCode={`// Method 1: Built-in methods (easiest)
+function reverseString1(str) {
+  return str.split('').reverse().join('');
+}
+
+console.log('=== Method 1: Built-in ===');
+console.log(reverseString1('hello'));
+console.log(reverseString1('JavaScript'));
+
+// Method 2: For loop
+function reverseString2(str) {
+  let reversed = '';
+  for (let i = str.length - 1; i >= 0; i--) {
+    reversed += str[i];
+  }
+  return reversed;
+}
+
+console.log('\\n=== Method 2: For Loop ===');
+console.log(reverseString2('hello'));
+console.log(reverseString2('JavaScript'));
+
+// Method 3: Reduce
+function reverseString3(str) {
+  return str.split('').reduce((rev, char) => char + rev, '');
+}
+
+console.log('\\n=== Method 3: Reduce ===');
+console.log(reverseString3('hello'));
+console.log(reverseString3('JavaScript'));`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

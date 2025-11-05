@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function LexicalEnvironment() {
   return (
     <div>
@@ -9,6 +11,39 @@ export default function LexicalEnvironment() {
           A lexical environment is a structure that holds identifier-variable mapping. It consists of 
           an Environment Record (stores variables and functions) and a reference to the outer environment.
         </p>
+
+        <CodePlayground 
+          title="Try Lexical Environment"
+          initialCode={`// Lexical scoping example
+function outer() {
+  var outerVar = 'From outer';
+  
+  function inner() {
+    var innerVar = 'From inner';
+    console.log(innerVar);  // Own scope
+    console.log(outerVar);  // Outer scope (lexical)
+  }
+  
+  inner();
+}
+
+outer();
+
+// Closure with lexical environment
+function makeCounter() {
+  let count = 0;
+  
+  return function() {
+    count++;
+    return count;
+  };
+}
+
+const counter = makeCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

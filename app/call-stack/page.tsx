@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function CallStack() {
   return (
     <div>
@@ -9,6 +11,28 @@ export default function CallStack() {
             The call stack is a mechanism for JavaScript interpreter to keep track of its place in a script
             that calls multiple functions. It follows the LIFO (Last In, First Out) principle.
           </p>
+
+          <CodePlayground 
+            title="Try Call Stack"
+            initialCode={`// Call stack execution
+function first() {
+  console.log('First function');
+  second();
+  console.log('First function ends');
+}
+
+function second() {
+  console.log('Second function');
+  third();
+  console.log('Second function ends');
+}
+
+function third() {
+  console.log('Third function');
+}
+
+first();`}
+          />
 
           <div className="card mt-4">
             <div className="card-header">

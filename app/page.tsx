@@ -5,7 +5,8 @@ export default function Home() {
     <div className="hero">
     <div className="">
       <h1>JavaScript Learning Hub</h1>
-      
+      <div className="bg-theme-accent">
+      </div>
       <div className="mt-4">
         <h2>Start Your Learning Journey</h2>
         <p className="mt-2">

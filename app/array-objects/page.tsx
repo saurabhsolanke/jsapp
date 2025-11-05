@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function ArrayObjects() {
   return (
     <div>
@@ -9,6 +11,40 @@ export default function ArrayObjects() {
           Arrays and objects are the most commonly used data structures in JavaScript. 
           Understanding how to manipulate and transform them is essential.
         </p>
+
+        <CodePlayground 
+          title="Try Arrays & Objects"
+          initialCode={`// Array of objects
+const users = [
+  { id: 1, name: 'Alice', age: 25 },
+  { id: 2, name: 'Bob', age: 30 },
+  { id: 3, name: 'Charlie', age: 35 }
+];
+
+console.log('Users:', users);
+
+// Map to get names
+const names = users.map(user => user.name);
+console.log('Names:', names);
+
+// Filter users over 25
+const older = users.filter(user => user.age > 25);
+console.log('Age > 25:', older);
+
+// Find by id
+const user = users.find(u => u.id === 2);
+console.log('User with id 2:', user);
+
+// Object methods
+const obj = { a: 1, b: 2, c: 3 };
+console.log('\\nKeys:', Object.keys(obj));
+console.log('Values:', Object.values(obj));
+console.log('Entries:', Object.entries(obj));
+
+// Destructuring
+const { a, b } = obj;
+console.log('a:', a, 'b:', b);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

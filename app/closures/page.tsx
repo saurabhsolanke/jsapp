@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Closures() {
   return (
     <div>
@@ -8,6 +10,34 @@ export default function Closures() {
           A closure is a function that has access to variables in its outer (enclosing) lexical scope, 
           even after the outer function has returned. Closures are created every time a function is created.
         </p>
+
+        <CodePlayground 
+          title="Try Closures"
+          initialCode={`// Create a counter using closure
+function createCounter() {
+  let count = 0;
+  
+  return {
+    increment: function() {
+      count++;
+      console.log('Count:', count);
+    },
+    decrement: function() {
+      count--;
+      console.log('Count:', count);
+    },
+    getCount: function() {
+      return count;
+    }
+  };
+}
+
+const counter = createCounter();
+counter.increment();
+counter.increment();
+counter.decrement();
+console.log('Final count:', counter.getCount());`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function UniqueNumbers() {
   return (
     <div>
@@ -9,6 +11,43 @@ export default function UniqueNumbers() {
           Finding unique numbers (or removing duplicates) is a common programming task. 
           JavaScript provides several approaches with different performance characteristics.
         </p>
+
+        <CodePlayground 
+          title="Try Finding Unique Numbers"
+          initialCode={`const numbers = [1, 2, 3, 2, 4, 1, 5, 3, 6];
+console.log('Original:', numbers);
+
+// Method 1: Using Set (best & easiest)
+function getUniqueSet(arr) {
+  return [...new Set(arr)];
+}
+
+console.log('\\n=== Method 1: Set ===');
+console.log(getUniqueSet(numbers));
+
+// Method 2: Using filter
+function getUniqueFilter(arr) {
+  return arr.filter((item, index) => arr.indexOf(item) === index);
+}
+
+console.log('\\n=== Method 2: Filter ===');
+console.log(getUniqueFilter(numbers));
+
+// Method 3: Using reduce
+function getUniqueReduce(arr) {
+  return arr.reduce((unique, item) => {
+    return unique.includes(item) ? unique : [...unique, item];
+  }, []);
+}
+
+console.log('\\n=== Method 3: Reduce ===');
+console.log(getUniqueReduce(numbers));
+
+// Count occurrences
+const counts = {};
+numbers.forEach(n => counts[n] = (counts[n] || 0) + 1);
+console.log('\\nCounts:', counts);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

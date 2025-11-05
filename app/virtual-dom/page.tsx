@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function VirtualDOM() {
   return (
     <div>
@@ -10,6 +12,40 @@ export default function VirtualDOM() {
           abstraction that allows frameworks to optimize DOM updates by calculating the minimal 
           set of changes needed.
         </p>
+
+        <CodePlayground 
+          title="Try Virtual DOM Concept"
+          initialCode={`// Virtual DOM is a JavaScript object representation
+const vNode = {
+  type: 'div',
+  props: {
+    className: 'container',
+    id: 'main'
+  },
+  children: [
+    {
+      type: 'h1',
+      props: { className: 'title' },
+      children: ['Hello Virtual DOM']
+    },
+    {
+      type: 'p',
+      props: {},
+      children: ['This is a paragraph']
+    }
+  ]
+};
+
+console.log('Virtual Node:', vNode);
+
+// Simulating a diff algorithm
+const oldVNode = { type: 'div', children: ['Old'] };
+const newVNode = { type: 'div', children: ['New'] };
+
+console.log('Old:', oldVNode);
+console.log('New:', newVNode);
+console.log('Changed:', oldVNode.children !== newVNode.children);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

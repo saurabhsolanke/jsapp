@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function AsyncEvents() {
   return (
     <div>
@@ -9,6 +11,39 @@ export default function AsyncEvents() {
           Asynchronous events allow JavaScript to perform non-blocking operations. The event loop 
           manages the execution of async code, enabling responsive applications.
         </p>
+
+        <CodePlayground 
+          title="Try Async Events"
+          initialCode={`// Event loop demonstration
+console.log('1: Synchronous start');
+
+setTimeout(() => {
+  console.log('2: setTimeout callback');
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log('3: Promise microtask');
+});
+
+console.log('4: Synchronous end');
+
+// Async/await
+async function fetchData() {
+  console.log('\\n5: Fetching...');
+  
+  // Simulate API call
+  await new Promise(resolve => setTimeout(resolve, 100));
+  
+  console.log('6: Data received!');
+  return { data: 'Hello' };
+}
+
+fetchData().then(result => {
+  console.log('7: Result:', result);
+});
+
+console.log('8: After fetchData call');`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

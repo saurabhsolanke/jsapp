@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Scope() {
   return (
     <div>
@@ -9,6 +11,33 @@ export default function Scope() {
           Scope determines the accessibility of variables, objects, and functions from different 
           parts of the code. JavaScript has three types of scope: Global, Function, and Block scope.
         </p>
+
+        <CodePlayground 
+          title="Try Scope"
+          initialCode={`// Global scope
+var globalVar = 'I am global';
+
+function testScope() {
+  // Function scope
+  var functionVar = 'I am function scoped';
+  console.log(globalVar);    // Can access global
+  console.log(functionVar);  // Can access own
+  
+  if (true) {
+    // Block scope
+    let blockLet = 'I am block scoped';
+    var functionVar2 = 'I leak out of block';
+    console.log(blockLet);
+  }
+  
+  console.log(functionVar2); // Works! var leaks
+  // console.log(blockLet);  // Error: not accessible
+}
+
+testScope();
+console.log(globalVar);     // Works
+// console.log(functionVar); // Error: not accessible`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

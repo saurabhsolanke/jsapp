@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Prototypes() {
   return (
     <div>
@@ -9,6 +11,43 @@ export default function Prototypes() {
           Every JavaScript object has a prototype. A prototype is also an object from which other 
           objects inherit properties and methods. This forms the prototype chain.
         </p>
+
+        <CodePlayground 
+          title="Try Prototypes"
+          initialCode={`// Constructor function
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+// Add method to prototype
+Person.prototype.greet = function() {
+  return \`Hi, I'm \${this.name}, age \${this.age}\`;
+};
+
+const john = new Person('John', 30);
+const jane = new Person('Jane', 25);
+
+console.log(john.greet());
+console.log(jane.greet());
+
+// Check prototype chain
+console.log('john.__proto__ === Person.prototype:', 
+  john.__proto__ === Person.prototype);
+
+// Inheritance
+function Student(name, age, major) {
+  Person.call(this, name, age);
+  this.major = major;
+}
+
+Student.prototype = Object.create(Person.prototype);
+Student.prototype.constructor = Student;
+
+const bob = new Student('Bob', 20, 'CS');
+console.log(bob.greet());
+console.log('Major:', bob.major);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

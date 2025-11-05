@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function BlockScoping() {
   return (
     <div>
@@ -9,6 +11,35 @@ export default function BlockScoping() {
           Block scoping means variables are limited to the block {'{}'} in which they are declared. 
           let and const provide block scope, while var provides function scope.
         </p>
+
+        <CodePlayground 
+          title="Try Block Scoping"
+          initialCode={`// Block scope demo
+{
+  let blockLet = 'I am block scoped';
+  const blockConst = 'Me too';
+  var blockVar = 'I leak out!';
+  
+  console.log(blockLet);
+  console.log(blockConst);
+  console.log(blockVar);
+}
+
+// console.log(blockLet);   // Error
+// console.log(blockConst); // Error
+console.log(blockVar);      // Works! var leaks
+
+// Block scope in loops
+for (let i = 0; i < 3; i++) {
+  console.log('let i:', i);
+}
+// console.log(i); // Error: i not accessible
+
+for (var j = 0; j < 3; j++) {
+  console.log('var j:', j);
+}
+console.log('j after loop:', j); // 3 (var leaks!)`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

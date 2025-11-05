@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function RealDOM() {
   return (
     <div>
@@ -9,6 +11,35 @@ export default function RealDOM() {
           The Document Object Model (DOM) is a programming interface for HTML documents. It represents 
           the page as a tree of objects that can be manipulated with JavaScript.
         </p>
+
+        <CodePlayground 
+          title="Try DOM Manipulation"
+          initialCode={`// Note: In this playground, some DOM methods won't work
+// But we can demonstrate the concepts
+
+// Create elements
+const div = { tagName: 'div', textContent: '' };
+const heading = { tagName: 'h1', textContent: 'Hello DOM' };
+const para = { tagName: 'p', textContent: 'This is a paragraph' };
+
+console.log('Created elements:');
+console.log(div);
+console.log(heading);
+console.log(para);
+
+// Simulating DOM tree
+const domTree = {
+  root: 'html',
+  children: [
+    { tag: 'head', children: [{ tag: 'title' }] },
+    { tag: 'body', children: [
+      { tag: 'div', id: 'root', children: [] }
+    ]}
+  ]
+};
+
+console.log('DOM Tree:', domTree);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

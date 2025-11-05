@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Loops() {
   return (
     <div>
@@ -9,6 +11,37 @@ export default function Loops() {
           JavaScript provides several ways to loop through data: for, while, do-while, for...in, 
           for...of, and array methods like forEach, map, filter, etc.
         </p>
+
+        <CodePlayground 
+          title="Try Different Loops"
+          initialCode={`// for loop
+console.log('=== for loop ===');
+for (let i = 0; i < 3; i++) {
+  console.log('i:', i);
+}
+
+// while loop
+console.log('\\n=== while loop ===');
+let j = 0;
+while (j < 3) {
+  console.log('j:', j);
+  j++;
+}
+
+// for...of (arrays)
+console.log('\\n=== for...of ===');
+const arr = ['a', 'b', 'c'];
+for (const item of arr) {
+  console.log('item:', item);
+}
+
+// for...in (objects)
+console.log('\\n=== for...in ===');
+const obj = { x: 1, y: 2, z: 3 };
+for (const key in obj) {
+  console.log(key + ':', obj[key]);
+}`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

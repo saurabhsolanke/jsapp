@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function ArrayFunctions() {
   return (
     <div>
@@ -9,6 +11,37 @@ export default function ArrayFunctions() {
           Array functions (map, filter, reduce, etc.) are higher-order functions that take 
           functions as arguments, enabling functional programming patterns.
         </p>
+
+        <CodePlayground 
+          title="Try Array Functions"
+          initialCode={`const numbers = [1, 2, 3, 4, 5];
+
+// map - transform each element
+console.log('=== map ===');
+const doubled = numbers.map(n => n * 2);
+console.log('Original:', numbers);
+console.log('Doubled:', doubled);
+
+// filter - select elements
+console.log('\\n=== filter ===');
+const evens = numbers.filter(n => n % 2 === 0);
+console.log('Evens:', evens);
+
+// reduce - accumulate
+console.log('\\n=== reduce ===');
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+console.log('Sum:', sum);
+
+// find - first match
+console.log('\\n=== find ===');
+const found = numbers.find(n => n > 3);
+console.log('First > 3:', found);
+
+// some/every
+console.log('\\n=== some/every ===');
+console.log('Some > 3?', numbers.some(n => n > 3));
+console.log('All > 0?', numbers.every(n => n > 0));`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

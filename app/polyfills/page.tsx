@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Polyfills() {
   return (
     <div>
@@ -9,6 +11,39 @@ export default function Polyfills() {
           Polyfills are code snippets that provide modern functionality to older browsers that 
           don't support it natively. They "fill in" the gaps in browser support.
         </p>
+
+        <CodePlayground 
+          title="Try Creating Polyfills"
+          initialCode={`// Polyfill for Array.prototype.includes
+if (!Array.prototype.myIncludes) {
+  Array.prototype.myIncludes = function(searchElement) {
+    for (let i = 0; i < this.length; i++) {
+      if (this[i] === searchElement) {
+        return true;
+      }
+    }
+    return false;
+  };
+}
+
+const arr = [1, 2, 3, 4, 5];
+console.log('Has 3?', arr.myIncludes(3));
+console.log('Has 10?', arr.myIncludes(10));
+
+// Polyfill for Array.prototype.filter
+Array.prototype.myFilter = function(callback) {
+  const result = [];
+  for (let i = 0; i < this.length; i++) {
+    if (callback(this[i], i, this)) {
+      result.push(this[i]);
+    }
+  }
+  return result;
+};
+
+const evens = arr.myFilter(num => num % 2 === 0);
+console.log('Even numbers:', evens);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

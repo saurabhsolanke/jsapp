@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Promises() {
   return (
     <div>
@@ -9,6 +11,36 @@ export default function Promises() {
           A Promise is an object representing the eventual completion or failure of an asynchronous 
           operation. It's a cleaner alternative to callbacks for handling async code.
         </p>
+
+        <CodePlayground 
+          title="Try Promises"
+          initialCode={`// Create and use a Promise
+const myPromise = new Promise((resolve, reject) => {
+  const success = true;
+  
+  if (success) {
+    resolve('Operation successful!');
+  } else {
+    reject('Operation failed!');
+  }
+});
+
+myPromise
+  .then(result => console.log('✅', result))
+  .catch(error => console.error('❌', error));
+
+// Chain promises
+Promise.resolve(5)
+  .then(num => {
+    console.log('Step 1:', num);
+    return num * 2;
+  })
+  .then(num => {
+    console.log('Step 2:', num);
+    return num + 3;
+  })
+  .then(result => console.log('Final:', result));`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

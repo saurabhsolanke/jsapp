@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function Events() {
   return (
     <div>
@@ -9,6 +11,41 @@ export default function Events() {
           Events are actions or occurrences that happen in the browser that JavaScript can respond to, 
           such as clicks, key presses, mouse movements, and page loads.
         </p>
+
+        <CodePlayground 
+          title="Try Event Concepts"
+          initialCode={`// Event object simulation
+const event = {
+  type: 'click',
+  target: { id: 'button1', className: 'btn' },
+  bubbles: true,
+  cancelable: true,
+  timestamp: Date.now()
+};
+
+console.log('Event:', event);
+console.log('Event Type:', event.type);
+console.log('Target:', event.target);
+
+// Event listener simulation
+const listeners = [];
+
+function addEventListener(type, handler) {
+  listeners.push({ type, handler });
+  console.log(\`Added \${type} listener\`);
+}
+
+addEventListener('click', () => {
+  console.log('Button clicked!');
+});
+
+// Trigger event
+listeners.forEach(l => {
+  if (l.type === 'click') {
+    l.handler();
+  }
+});`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function CallbackFunctions() {
   return (
     <div>
@@ -9,6 +11,32 @@ export default function CallbackFunctions() {
           A callback is a function passed as an argument to another function, which is then invoked 
           inside the outer function to complete some kind of action or routine.
         </p>
+
+        <CodePlayground 
+          title="Try Callback Functions"
+          initialCode={`// Basic callback
+function greet(name, callback) {
+  console.log('Hello, ' + name + '!');
+  callback();
+}
+
+greet('John', function() {
+  console.log('Callback executed!');
+});
+
+// Array methods with callbacks
+const numbers = [1, 2, 3, 4, 5];
+
+numbers.forEach(function(num) {
+  console.log('Number:', num);
+});
+
+const doubled = numbers.map(num => num * 2);
+console.log('Doubled:', doubled);
+
+const evens = numbers.filter(num => num % 2 === 0);
+console.log('Evens:', evens);`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

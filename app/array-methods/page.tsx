@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function ArrayMethods() {
   return (
     <div>
@@ -6,6 +8,41 @@ export default function ArrayMethods() {
       <div className="mt-4">
         <h2>Essential Array Methods</h2>
         <p>JavaScript provides many built-in methods for array manipulation,  creation, and transformation.</p>
+
+        <CodePlayground 
+          title="Try Array Methods"
+          initialCode={`const arr = [1, 2, 3, 4, 5];
+
+// push/pop - add/remove from end
+console.log('=== push/pop ===');
+arr.push(6);
+console.log('After push:', arr);
+const last = arr.pop();
+console.log('Popped:', last, 'Array:', arr);
+
+// shift/unshift - remove/add at start
+console.log('\\n=== shift/unshift ===');
+arr.unshift(0);
+console.log('After unshift:', arr);
+const first = arr.shift();
+console.log('Shifted:', first, 'Array:', arr);
+
+// slice - extract portion
+console.log('\\n=== slice ===');
+const sliced = arr.slice(1, 3);
+console.log('Sliced [1:3]:', sliced);
+console.log('Original:', arr);
+
+// splice - modify in place
+console.log('\\n=== splice ===');
+const arr2 = [1, 2, 3, 4, 5];
+arr2.splice(2, 1, 'a', 'b');
+console.log('After splice:', arr2);
+
+// join/split
+console.log('\\n=== join ===');
+console.log('Joined:', [1,2,3].join('-'));`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

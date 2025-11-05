@@ -1,3 +1,5 @@
+import CodePlayground from '../components/CodePlayground';
+
 export default function TemporalDeadZone() {
   return (
     <div>
@@ -9,6 +11,30 @@ export default function TemporalDeadZone() {
           The Temporal Dead Zone (TDZ) is the period between entering scope and being declared where 
           variables cannot be accessed. This applies to let and const declarations.
         </p>
+
+        <CodePlayground 
+          title="Try Temporal Dead Zone"
+          initialCode={`// var does NOT have TDZ
+console.log(myVar); // undefined (no error)
+var myVar = 10;
+console.log(myVar); // 10
+
+// let and const have TDZ
+// Uncomment to see error:
+// console.log(myLet); // ReferenceError!
+let myLet = 20;
+console.log(myLet); // 20
+
+// TDZ in function parameters
+function test(a = 2, b = a) {
+  console.log('a:', a, 'b:', b);
+  return [a, b];
+}
+
+console.log(test());     // [2, 2]
+console.log(test(5));    // [5, 5]
+console.log(test(5, 10)); // [5, 10]`}
+        />
         
         <div className="card mt-4">
           <div className="card-header">

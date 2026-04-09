@@ -1,0 +1,275 @@
+
+<script>
+// function fetchAllData(){
+//     console.log("hi");
+    
+//     fetch('https://jsonplaceholder.typicode.com/todos/1')
+//     .then(response => {
+//         // Check if the request was successful
+//         if (!response.ok) {
+//             throw new Error(`HTTP error! status: ${response.status}`);
+//         }
+//         // Parse the response body as JSON
+//         return response.json();
+//     })
+//     .then(data => {
+//         // Process the fetched JSON data
+//         console.log('Fetched data:', data);
+//     })
+//     .catch(error => {
+//         // Handle any errors
+//         console.error('Error fetching data:', error);
+//     });
+// }
+
+// function fetchAllData2(){
+//     console.log("hi");
+    
+//     fetch('https://jsonplaceholder.typicode.com/todos/2')
+//     .then(response => {
+//         // Check if the request was successful
+//         if (!response.ok) {
+//             throw new Error(`HTTP error! status: ${response.status}`);
+//         }
+//         // Parse the response body as JSON
+//         return response.json();
+//     })
+//     .then(data => {
+//         // Process the fetched JSON data
+//         console.log('Fetched data:', data);
+//     })
+//     .catch(error => {
+//         // Handle any errors
+//         console.error('Error fetching data:', error);
+//     });
+// }
+
+// function fetchAllData3(){
+//     console.log("hi");
+    
+//     fetch('https://jsonplaceholder.typicode.com/todos/3')
+//     .then(response => {
+//         // Check if the request was successful
+//         if (!response.ok) {
+//             throw new Error(`HTTP error! status: ${response.status}`);
+//         }
+//         // Parse the response body as JSON
+//         return response.json();
+//     })
+//     .then(data => {
+//         // Process the fetched JSON data
+//         console.log('Fetched data:', data);
+//     })
+//     .catch(error => {
+//         // Handle any errors
+//         console.error('Error fetching data:', error);
+//     });
+// }
+
+// Promise.all([
+//     fetchAllData(),
+//     fetchAllData2(),
+//     fetchAllData3(),
+// ]);
+
+
+
+// https://jsonplaceholder.typicode.com/todos/1
+
+
+
+
+// for(var i = 0; i < 3; i++){
+//     const log = () => {
+//         console.log(i);
+//     }
+//     setTimeout(log, 100);
+// }
+
+
+// ============================================
+// 1. Promise.all() - ALL must succeed
+// ============================================
+// Waits for ALL promises to resolve
+// If ANY promise rejects, the entire Promise.all() rejects
+
+// console.log('=== Promise.all() Example ===');
+Promise.all([
+    fetch('https://jsonplaceholder.typicode.com/todos/1'),
+    fetch('https://jsonplaceholder.typicode.com/todos/2'),
+    fetch('https://jsonplaceholder.typicode.com/todos/3')
+])
+.then(responses => {
+    return Promise.all(responses.map(response => response.json()));
+})
+.then(data => {
+    // console.log('Promise.all - All succeeded:', data);
+    // console.log('First todo:', data[0]);
+    // console.log('Second todo:', data[1]);
+    // console.log('Third todo:', data[2]);
+})
+.catch(error => {
+    // console.error('Promise.all - One failed, all failed:', error);
+});
+
+
+// ============================================
+// 2. Promise.allSettled() - Wait for ALL to settle
+// ============================================
+// Waits for ALL promises to settle (resolve OR reject)
+// Returns array of results with status for each promise
+// Never rejects - always resolves with results
+// console.log('\n=== Promise.allSettled() Example ===');
+Promise.allSettled([
+    fetch('https://jsonplaceholder.typicode.com/todos/1'),
+    fetch('https://jsonplaceholder.typicode.com/todos/2'),
+    fetch('https://invalid-url-that-will-fail.com') // This will fail
+])
+.then(responses => {
+    return Promise.allSettled(
+        responses.map(response => {
+            if (response.status === 'fulfilled') {
+                return response.value.json();
+            } else {
+                return Promise.reject(response.reason);
+            }
+        })
+    );
+})
+.then(results => {
+    // console.log('Promise.allSettled - All settled:', results);
+    results.forEach((result, index) => {
+        if (result.status === 'fulfilled') {
+            // console.log(`Promise ${index + 1} succeeded:`, result.value);
+        } else {
+            // console.log(`Promise ${index + 1} failed:`, result.reason);
+        }
+    });
+});
+
+
+// ============================================
+// 3. Promise.race() - First to settle wins
+// ============================================
+// Returns the FIRST promise that settles (resolve OR reject)
+// Whichever finishes first wins, others are ignored
+// console.log('\n=== Promise.race() Example ===');
+Promise.race([
+    fetch('https://jsonplaceholder.typicode.com/todos/1'),
+    fetch('https://jsonplaceholder.typicode.com/todos/2'),
+    fetch('https://jsonplaceholder.typicode.com/todos/3')
+])
+.then(response => response.json())
+.then(data => {
+    // console.log('Promise.race - First one finished:', data);
+})
+.catch(error => {
+    console.error('Promise.race - First one failed:', error);
+});
+
+
+// ============================================
+// 4. Promise.any() - First to RESOLVE wins
+// ============================================
+// Returns the FIRST promise that RESOLVES (ignores rejections)
+// Only rejects if ALL promises reject
+// console.log('\n=== Promise.any() Example ===');
+Promise.any([
+    fetch('https://jsonplaceholder.typicode.com/todos/1'),
+    fetch('https://jsonplaceholder.typicode.com/todos/2'),
+    fetch('https://jsonplaceholder.typicode.com/todos/3')
+])
+.then(response => response.json())
+.then(data => {
+    // console.log('Promise.any - First one resolved:', data);
+})
+.catch(error => {
+    console.error('Promise.any - All failed:', error);
+});
+
+
+// ============================================
+// Bonus: Promise.any() with some failures
+// ============================================
+// Shows how Promise.any() ignores rejections
+// console.log('\n=== Promise.any() with Failures Example ===');
+// const fastPromise = new Promise((resolve) => setTimeout(() => resolve('Fast success'), 100));
+// const slowPromise = new Promise((resolve) => setTimeout(() => resolve('Slow success'), 500));
+// const failingPromise = Promise.reject('This will be ignored');
+
+// Promise.any([fastPromise, slowPromise, failingPromise])
+// .then(result => {
+//     // console.log('Promise.any - First success (ignored failures):', result);
+// })
+// .catch(error => {
+//     console.error('Promise.any - All failed:', error);
+// });
+
+// Promise.resolve('Hello').then(result => {
+//     // console.log('Promise.resolve - Resolved:', result);
+// })
+// .catch(error => {
+//     console.error('Promise.resolve - Rejected:', error);
+// });
+// Promise.reject('Error').then(result => {
+//     // console.log('Promise.reject - Resolved:', result);
+// })
+// .catch(error => {
+//     console.error('Promise.reject - Rejected:', error);
+// });
+
+const columns = [
+{ key: 'id', label: 'ID' },
+{ key: 'name', label: 'Name' },
+{ key: 'email', label: 'Email' },
+];
+
+const data = [
+{ id: 1, name: 'John Doe', email: 'john.doe@example.com' },
+{ id: 2, name: 'Jane Smith', email: 'jane.smith@example.com' },
+{ id: 3, name: 'Jim Beam', email: 'jim.beam@example.com' },
+];
+
+// Given an array, return an object grouping elements by their frequency.
+// groupByFrequency(['a', 'b', 'a', 'c', 'b', 'a'])
+// Output: { a: 3, b: 2, c: 1 }
+// Bonus (Optional):
+// ● Add a prop to highlight rows with a specific condition (e.g., name === ‘John’)
+
+const arr = ['a', 'b', 'a', 'c', 'b', 'a'];
+
+const result = arr.reduce((acc, item) => {
+  acc[item] = (acc[item] || 0) + 1;
+  return acc;
+}, {});
+
+// const result1 = data.reduce((acc, item) => {
+//     acc[item.name] = (acc[item.name] || 0) + 1;
+//     return acc;
+// }, {});
+
+const result1 = data.reduce(( acc, item ) => {
+    if(item.name == 'John Doe'){
+        console.log(item);
+    }
+    acc[item.name] = (acc[item.name] || 0) + 1;
+    return acc;
+}, {});
+console.log(result1);
+
+console.log(result);
+</script>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Examples</title>
+</head>
+<body>
+    Hey
+</body>
+</html>

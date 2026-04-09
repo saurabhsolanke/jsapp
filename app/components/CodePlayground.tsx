@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Play, Trash2, RotateCcw } from 'lucide-react';
 
 interface CodePlaygroundProps {
   initialCode?: string;
@@ -16,7 +17,6 @@ export default function CodePlayground({ initialCode = '', title = 'JavaScript P
     setIsRunning(true);
     setOutput([]);
     
-    // Create a custom console that captures output
     const logs: string[] = [];
     const customConsole = {
       log: (...args: any[]) => {
@@ -47,12 +47,8 @@ export default function CodePlayground({ initialCode = '', title = 'JavaScript P
     };
 
     try {
-      // Create a function with the code
       const func = new Function('console', code);
-      
-      // Execute the code with custom console
       func(customConsole);
-      
       if (logs.length === 0) {
         logs.push('Code executed successfully (no output)');
       }
@@ -74,166 +70,73 @@ export default function CodePlayground({ initialCode = '', title = 'JavaScript P
   };
 
   return (
-    <div className="code-playground" style={{
-      border: '1px solid var(--theme-mint, #ddd)',
-      borderRadius: '0.5rem',
-      overflow: 'hidden',
-      marginTop: '1rem'
-    }}>
+    <div className="rounded-xl border bg-card text-card-foreground shadow mt-6 mb-8 overflow-hidden">
       {/* Header */}
-      <div style={{
-        backgroundColor: 'var(--theme-dark, #345635)',
-        color: 'white',
-        padding: '0.75rem 1rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center'
-      }}>
-        <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: '600' }}>
-          {title}
-        </h4>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+      <div className="flex items-center justify-between border-b px-4 py-3 bg-muted/40">
+        <h4 className="text-sm font-semibold">{title}</h4>
+        <div className="flex gap-2">
           <button
             onClick={runCode}
             disabled={isRunning}
-            className="btn btn-sm"
-            style={{
-              backgroundColor: 'var(--theme-accent, #6B8F71)',
-              color: 'white',
-              border: 'none',
-              padding: '0.4rem 0.8rem',
-              borderRadius: '0.25rem',
-              cursor: isRunning ? 'not-allowed' : 'pointer',
-              fontSize: '0.85rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.3rem'
-            }}
+            className="inline-flex items-center justify-center rounded-md text-xs font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 gap-1.5 disabled:opacity-50 transition-colors"
           >
-            ▶️ {isRunning ? 'Running...' : 'Run'}
+            <Play className="h-3.5 w-3.5" /> {isRunning ? 'Running...' : 'Run'}
           </button>
           <button
             onClick={clearOutput}
-            className="btn btn-sm"
-            style={{
-              backgroundColor: 'transparent',
-              color: 'white',
-              border: '1px solid white',
-              padding: '0.4rem 0.8rem',
-              borderRadius: '0.25rem',
-              cursor: 'pointer',
-              fontSize: '0.85rem'
-            }}
+            className="inline-flex items-center justify-center rounded-md text-xs font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-3 gap-1.5 transition-colors"
           >
-            🗑️ Clear
+            <Trash2 className="h-3.5 w-3.5" /> Clear
           </button>
           <button
             onClick={resetCode}
-            className="btn btn-sm"
-            style={{
-              backgroundColor: 'transparent',
-              color: 'white',
-              border: '1px solid white',
-              padding: '0.4rem 0.8rem',
-              borderRadius: '0.25rem',
-              cursor: 'pointer',
-              fontSize: '0.85rem'
-            }}
+            className="inline-flex items-center justify-center rounded-md text-xs font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-3 gap-1.5 transition-colors"
           >
-            ↺ Reset
+            <RotateCcw className="h-3.5 w-3.5" /> Reset
           </button>
         </div>
       </div>
 
-      {/* Code Editor */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr',
-        gap: 0
-      }}>
-        <div>
-          <div style={{
-            backgroundColor: 'var(--theme-sage, #6B8F71)',
-            color: 'white',
-            padding: '0.5rem 1rem',
-            fontSize: '0.85rem',
-            fontWeight: '600'
-          }}>
+      <div className="grid grid-cols-1 divide-y">
+        {/* Code Editor */}
+        <div className="flex flex-col">
+          <div className="bg-muted/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/50">
             Code Editor
           </div>
           <textarea
             value={code}
             onChange={(e) => setCode(e.target.value)}
             spellCheck={false}
-            style={{
-              width: '100%',
-              minHeight: '300px',
-              padding: '1rem',
-              fontFamily: 'Consolas, Monaco, "Courier New", monospace',
-              fontSize: '0.9rem',
-              lineHeight: '1.5',
-              border: 'none',
-              backgroundColor: 'var(--theme-cream, #f5f5f5)',
-              color: 'var(--theme-darkest, #0D2B1D)',
-              resize: 'vertical',
-              outline: 'none'
-            }}
+            className="w-full min-h-[300px] p-4 font-mono text-sm bg-background text-foreground resize-y rounded-none outline-none border-0 ring-0 focus-visible:ring-0"
             placeholder="Write your JavaScript code here..."
           />
         </div>
 
         {/* Console Output */}
-        <div style={{
-          borderTop: '1px solid var(--theme-mint, #ddd)'
-        }}>
-          <div style={{
-            backgroundColor: 'var(--theme-darkest, #0D2B1D)',
-            color: 'white',
-            padding: '0.5rem 1rem',
-            fontSize: '0.85rem',
-            fontWeight: '600',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}>
+        <div className="flex flex-col">
+          <div className="bg-muted/40 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground flex justify-between items-center">
             <span>Console Output</span>
             {output.length > 0 && (
-              <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>
+              <span className="opacity-70 text-[10px]">
                 {output.length} {output.length === 1 ? 'line' : 'lines'}
               </span>
             )}
           </div>
-          <div style={{
-            minHeight: '150px',
-            maxHeight: '300px',
-            overflowY: 'auto',
-            padding: '1rem',
-            backgroundColor: '#1e1e1e',
-            color: '#d4d4d4',
-            fontFamily: 'Consolas, Monaco, "Courier New", monospace',
-            fontSize: '0.85rem',
-            lineHeight: '1.6'
-          }}>
+          <div className="min-h-[150px] max-h-[300px] overflow-y-auto p-4 bg-[#0a0a0a] text-zinc-300 font-mono text-[13px] leading-relaxed border-t border-[#222]">
             {output.length === 0 ? (
-              <div style={{ color: '#6c757d', fontStyle: 'italic' }}>
+              <div className="text-zinc-500 italic">
                 Click "Run" to execute your code...
               </div>
             ) : (
               output.map((line, index) => (
-                <div key={index} style={{
-                  marginBottom: '0.5rem',
-                  paddingBottom: '0.5rem',
-                  borderBottom: index < output.length - 1 ? '1px solid #333' : 'none'
-                }}>
-                  <span style={{ color: '#6c757d', marginRight: '0.5rem' }}>
-                    [{index + 1}]
-                  </span>
-                  <span style={{
-                    color: line.startsWith('❌') ? '#ff6b6b' :
-                           line.startsWith('⚠️') ? '#ffd93d' :
-                           line.startsWith('ℹ️') ? '#6bcfff' :
-                           '#4ade80'
-                  }}>
+                <div key={index} className={`pb-1.5 mb-1.5 ${index < output.length - 1 ? 'border-b border-zinc-800/50' : ''}`}>
+                  <span className="text-zinc-600 mr-3">[{index + 1}]</span>
+                  <span className={
+                    line.startsWith('❌') ? 'text-red-400' :
+                    line.startsWith('⚠️') ? 'text-yellow-400' :
+                    line.startsWith('ℹ️') ? 'text-sky-400' :
+                    'text-emerald-400'
+                  }>
                     {line}
                   </span>
                 </div>
@@ -245,4 +148,3 @@ export default function CodePlayground({ initialCode = '', title = 'JavaScript P
     </div>
   );
 }
-

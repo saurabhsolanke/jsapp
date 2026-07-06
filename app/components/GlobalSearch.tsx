@@ -57,6 +57,7 @@ export default function GlobalSearch() {
     { title: "Compiler", route: "/compiler" },
     { title: "Topic Builder", route: "/topic-builder" },
     { title: "JS Interview Guide", route: "/js-interview-guide" },
+    { title: "Full Stack Prep", route: "/fullstack-interview-prep" },
     { title: "Polyfills", route: "/polyfills" },
     { title: "Prototypes", route: "/prototypes" },
     { title: "React", route: "/react" }

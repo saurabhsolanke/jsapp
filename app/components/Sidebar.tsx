@@ -40,6 +40,9 @@ export default function Sidebar() {
           <Link href="/js-interview-guide" className="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:bg-muted font-medium text-foreground">
             📚 Interview Guide
           </Link>
+          <Link href="/fullstack-interview-prep" className="group flex w-full items-center rounded-md border border-transparent px-2 py-1 hover:bg-muted font-medium text-foreground">
+            💼 Full Stack Prep
+          </Link>
         </div>
       </div>
       <div className="pb-4">
